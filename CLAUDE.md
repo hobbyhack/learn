@@ -46,12 +46,15 @@ repo: no host names or addresses here.
 
 ## Where it stands (2026-12-16)
 
-Set up, nothing built. The plan is `3d-printing/README.md` (lessons 0 to 13 and a project
-list, all draft). No lesson page, no model, no print yet. Ideas are in `ideas/README.md`.
+The plan is `3d-printing/README.md` (lessons 1 to 14 and a project list, all draft; lessons
+are numbered from 1, never 0). **Lesson 1 is written, not tried:**
+`3d-printing/01-meet-the-printer/README.md` (parts, reading temperatures, the 40 rule, a
+cooling experiment) with its printable `3d-printing/01-meet-the-printer/safety-checklist.md`.
+No model is drawn and nothing is printed yet. Ideas are in `ideas/README.md`.
 
-Next, when work resumes: settle the open decisions below that block the first lesson (CAD
-tool, the learners' printer), then build lesson 3 (overhangs) end to end as the pattern for
-the rest.
+Next: the owner reads lesson 1 and it is tried on a real printer. Then settle the CAD tool
+and the learners' printer, and build lesson 4 (overhangs) end to end as the pattern for the
+lessons that have a model.
 
 ## Open decisions
 
@@ -61,10 +64,8 @@ Each has a recommendation. None is settled until the owner says so.
 |---|---|---|
 | Licence | CC BY-SA 4.0 for lessons and models, MIT for code | Lets a school or makerspace use, change and share it. Avoid a non-commercial licence: it shuts out a makerspace that charges for a class |
 | CAD tool for the models | OpenSCAD | One text file per model, free on every system, and its Customizer gives learners sliders. That makes "change a number and print again" a lesson step |
-| How lessons are shown | GitHub's own rendering first, a static site later | Nothing to run. GitHub shows Markdown and STL already |
 | First printer to test on | Not known | The first learners' printer and its slicer decide the wording of settings in the first lessons |
 | Age range | Not known | Decides reading level and how much maths is in the main text |
-| Repo name and where it is published | Not known | |
 
 ## Layout
 
@@ -95,6 +96,11 @@ Each has a recommendation. None is settled until the owner says so.
 
 - Short sentences and common words. Define a new word where it first appears.
 - Speak to the learner as "you". Notes for the adult go in their own section at the end.
+- **Do not say who does each step** (owner, 2026-12-16). The learner and the adult do a lesson
+  together and the learner will usually press the buttons; teaching them to find things on
+  the screen is the point. Write "find Home on the screen", never "the grown-up picks Home".
+  Give bounds instead of roles: what must be true before a hand goes in, what is only done
+  with a grown-up present, when to stop and fetch one. It is never a race.
 - Say the safety point where it applies: the nozzle and bed are hot, moving parts pinch,
   breaking a part means safety glasses.
 - Numbers come with units. Maths is shown worked, with the learner's own numbers going in.

@@ -21,7 +21,7 @@ Learners are "a learner" or "learner A". No names, ages with names, places or sc
 
 ## 2026-12-16 — project started
 
-Repo set up. The 3D printing path is drafted in `3d-printing/README.md` (lessons 0 to 13).
+Repo set up. The 3D printing path is drafted in `3d-printing/README.md` (lessons 1 to 14).
 Nothing modelled or printed yet.
 
 **Next:** find out which printer and slicer the first learners have, then draw and print the
