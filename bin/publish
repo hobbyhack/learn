@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Publish: push main, then write the site out and push it to the gh-pages branch,
+# which GitHub Pages serves. Only committed work is published, so everything on the
+# site has been through the commit check.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")/.."
+[ -z "$(git status --porcelain)" ] || { echo "publish: commit or stash your changes first" >&2; exit 1; }
+url=$(git remote get-url origin)
+name=$(basename "$url" .git)
+git push -q origin main
+uv run -q web/app.py --export _site --base "/$name"
+cd _site
+git init -q -b gh-pages
+git add -A
+git -c user.name="$(git -C .. config user.name)" -c user.email="$(git -C .. config user.email)" \
+  commit -q -m "Site from $(git -C .. rev-parse --short HEAD)"
+git push -q -f "$url" gh-pages
+echo "published $(git -C .. rev-parse --short HEAD)"

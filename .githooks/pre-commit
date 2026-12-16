@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Stops a commit that would put personal details into this public repo.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+# Your own words to block (names, places, hosts) go in .private-words, one per line.
+# That file is git-ignored, so the list itself is never published.
+set -u
+cd "$(git rev-parse --show-toplevel)"
+bad=0
+say() { echo "pre-commit: $*" >&2; bad=1; }
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+if echo "$files" | grep -qx '.private-words'; then say ".private-words must never be committed"; fi
+
+# Lines this commit adds, with the file each came from.
+added=$(git diff --cached -U0 --no-color --diff-filter=ACMR -- . ':!.githooks/pre-commit' \
+  | awk '/^\+\+\+ /{f=substr($0,7); next} /^\+/{print f": "substr($0,2)}')
+
+check() { # check <label> <grep -E pattern>
+  local hits; hits=$(printf '%s\n' "$added" | grep -iE -- "$2" | head -5)
+  [ -n "$hits" ] && { say "$1:"; printf '    %s\n' "$hits" >&2; }
+}
+check "email address"        '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+check "home folder path"     '(/home/|/Users/|C:\\Users\\)[A-Za-z0-9._-]+'
+check "private host or address" '\.ts\.net|\b(10|192\.168|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))\.[0-9]+\.[0-9]+(\.[0-9]+)?\b|\b172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+\b'
+check "phone number"         '\(?\b[0-9]{3}\)?[-. ][0-9]{3}[-. ][0-9]{4}\b'
+
+if [ -f .private-words ]; then
+  words=$(grep -vE '^\s*(#|$)' .private-words | paste -sd'|')
+  if [ -n "$words" ]; then
+    check "a word from .private-words" "\\b($words)\\b"
+    names=$(echo "$files" | grep -iE "($words)" | head -5)
+    [ -n "$names" ] && { say "file name has a word from .private-words:"; printf '    %s\n' "$names" >&2; }
+  fi
+else
+  echo "pre-commit: note: no .private-words file, so only the general checks ran" >&2
+fi
+
+# Photos straight off a phone carry where and when they were taken.
+while IFS= read -r f; do
+  case "${f,,}" in *.jpg|*.jpeg|*.heic|*.tif|*.tiff)
+    git show ":$f" | head -c 65536 | grep -qa 'Exif' && say "$f still has camera data (EXIF). Resize or re-save it without metadata first" ;;
+  esac
+done <<< "$files"
+
+[ "$bad" = 1 ] && { echo "pre-commit: commit stopped. Fix the lines above (git commit --no-verify skips this check; don't)." >&2; exit 1; }
+exit 0
