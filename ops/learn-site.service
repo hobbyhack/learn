@@ -1,0 +1,17 @@
+# Keeps the browser view (web/app.py) running for whoever is logged in. This computer only:
+# it listens on 127.0.0.1. How it is reached from other computers is set up outside this repo.
+#   ln -s "$PWD/ops/learn-site.service" ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now learn-site.service
+# Assumes the repo is at ~/dev/learn and uv is at /usr/local/bin/uv. Restart after changing web/app.py.
+[Unit]
+Description=learn site on 127.0.0.1:8739
+
+[Service]
+WorkingDirectory=%h/dev/learn
+ExecStart=/usr/local/bin/uv run --script web/app.py 8739
+Restart=on-failure
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target

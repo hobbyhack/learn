@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE</title><link rel="stylesheet" href="/learn/web/style.css"></head>
+<body><header><nav><a href="/learn/">Home</a><a href="/learn/3d-printing/">3D printing</a><a href="/learn/LOGBOOK.md/">Logbook</a><a href="/learn/ideas/">Ideas</a><a href="/learn/_files/">All files</a></nav><div class="crumbs"><a href="/learn/CLAUDE.md/">CLAUDE.md</a></div></header>
+<main><h1 id="learn-lessons-you-print">learn — lessons you print</h1>
+<p>An open source set of lessons that teach making by making, starting with 3D printing. Each
+lesson is one small print that shows one idea. Families, makerspaces and classrooms use it.
+The first learners are children with a new printer and an adult beside them.</p>
+<p><strong>This repo is public. Nothing personal goes in it:</strong> no names of people, no addresses, no
+private hosts or paths, no details of anyone's shop or family. A lesson records which printer
+it was tested on, never whose.</p>
+<p><strong>The commit check enforces it.</strong> <code>.githooks/pre-commit</code> stops a commit that adds an email
+address, a home folder path, a private host or address, a phone number, a photo with camera
+data (EXIF), or any word in <code>.private-words</code>. That file is git-ignored and holds the names to
+keep out (family, learners, places, machines): add to it whenever a new name comes up in
+conversation. Once per clone: <code>git config core.hooksPath .githooks</code>. Never commit with
+<code>--no-verify</code>; reword the line instead. The check is a net, not the rule: it cannot catch a
+name it was never told.</p>
+<h2 id="logbook">Logbook</h2>
+<p><a href="/learn/LOGBOOK.md/"><code>LOGBOOK.md</code></a> is the record of what happened at the printer. <strong>Whenever the owner reports a
+print (what he ran, what came out, what a learner did with it), write a dated entry in the
+same session</strong>, in the shape the file shows, then copy what is proven into the lesson. Learners
+are "a learner" or "learner A". Photos go in the lesson's <code>photos/</code> folder as
+<code>YYYY-MM-DD-&lt;what&gt;.jpg</code>, resized to 1400 px with the metadata stripped, with no faces and
+nothing that shows where they were taken.</p>
+<h2 id="the-site">The site</h2>
+<p><a href="/learn/web/app.py"><code>web/app.py</code></a> shows this repo in a browser: Markdown as pages, folders as lists, files to
+download. It reads the working tree on each request, so uncommitted edits show on reload and
+there is nothing to build. Read-only, listens on 127.0.0.1 only, never serves dot files.
+Run it with <code>uv run web/app.py</code> (port 8739), or keep it running with <a href="/learn/ops/learn-site.service"><code>ops/learn-site.service</code></a>.
+<strong>Restart after changing the app:</strong> <code>systemctl --user restart learn-site</code>.</p>
+<p>A path in backticks becomes a link when the file exists, so write paths in full
+(<a href="/learn/3d-printing/README.md/"><code>3d-printing/README.md</code></a>). When telling the owner about a file, give him its link on the site.
+<strong>The public copy</strong> is on GitHub Pages, served from the <code>gh-pages</code> branch. <a href="/learn/bin/publish"><code>bin/publish</code></a> pushes
+<code>main</code>, writes the site out as plain files (<code>web/app.py --export</code>) and pushes them to that
+branch. It refuses to run with uncommitted changes, so only work that passed the commit check
+is published. <strong>Run it after every commit that changes a page</strong>; the public site does not
+update by itself.</p>
+<p>How the site is reached from other computers is the owner's own setup and stays out of this
+repo: no host names or addresses here.</p>
+<h2 id="where-it-stands-2026-12-16">Where it stands (2026-12-16)</h2>
+<p>The plan is <a href="/learn/3d-printing/README.md/"><code>3d-printing/README.md</code></a> (lessons 1 to 14 and a project list, all draft; lessons
+are numbered from 1, never 0). <strong>Lesson 1 is written, not tried:</strong>
+<a href="/learn/3d-printing/01-meet-the-printer/README.md/"><code>3d-printing/01-meet-the-printer/README.md</code></a> (parts, reading temperatures, the 40 rule, a
+cooling experiment) with its printable <a href="/learn/3d-printing/01-meet-the-printer/safety-checklist.md/"><code>3d-printing/01-meet-the-printer/safety-checklist.md</code></a>.
+No model is drawn and nothing is printed yet. Ideas are in <a href="/learn/ideas/README.md/"><code>ideas/README.md</code></a>.</p>
+<p>Next: the owner reads lesson 1 and it is tried on a real printer. Then settle the CAD tool
+and the learners' printer, and build lesson 4 (overhangs) end to end as the pattern for the
+lessons that have a model.</p>
+<h2 id="open-decisions">Open decisions</h2>
+<p>Each has a recommendation. None is settled until the owner says so.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Recommendation</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Licence</td>
+<td>CC BY-SA 4.0 for lessons and models, MIT for code</td>
+<td>Lets a school or makerspace use, change and share it. Avoid a non-commercial licence: it shuts out a makerspace that charges for a class</td>
+</tr>
+<tr>
+<td>CAD tool for the models</td>
+<td>OpenSCAD</td>
+<td>One text file per model, free on every system, and its Customizer gives learners sliders. That makes "change a number and print again" a lesson step</td>
+</tr>
+<tr>
+<td>First printer to test on</td>
+<td>Not known</td>
+<td>The first learners' printer and its slicer decide the wording of settings in the first lessons</td>
+</tr>
+<tr>
+<td>Age range</td>
+<td>Not known</td>
+<td>Decides reading level and how much maths is in the main text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="layout">Layout</h2>
+<ul>
+<li><code>&lt;track&gt;/README.md</code>: the path for one tool (<a href="/learn/3d-printing/"><code>3d-printing/</code></a> now; laser and others later).</li>
+<li><code>&lt;track&gt;/&lt;nn-name&gt;/</code>: one lesson. <a href="/learn/README.md/"><code>README.md</code></a> from <a href="/learn/templates/lesson/"><code>templates/lesson/</code></a>, the model source,
+  and <strong>the file to print, committed next to it</strong> (STL or 3MF). A learner has no build tools.</li>
+<li><a href="/learn/templates/lesson/README.md/"><code>templates/lesson/README.md</code></a>: the shape of a lesson and its front matter.</li>
+<li><a href="/learn/ideas/"><code>ideas/</code></a>: anything that is not a lesson yet.</li>
+</ul>
+<h2 id="what-a-lesson-must-do">What a lesson must do</h2>
+<ul>
+<li><strong>One idea, one print.</strong> If it teaches two things, it is two lessons.</li>
+<li><strong>Guess, print, measure, why, use.</strong> The learner writes a guess before printing and measures
+  something after. A lesson with nothing to measure or compare is a toy.</li>
+<li><strong>Small.</strong> Aim for under 30 minutes and 15 g. A class has one printer and one hour.</li>
+<li><strong>Any printer.</strong> 0.4 mm nozzle, PLA, fits a 180 × 180 mm bed, default profile unless the
+  lesson is about a setting. Name settings the way slicers do and say where they differ.</li>
+<li><strong>Parametric.</strong> Millimetres. Every dimension someone might change is a named value at the
+  top of the model with a comment.</li>
+<li><strong>Tested means printed.</strong> <code>status</code> in the front matter says how far it got: idea, written,
+  modelled, printed, taught. Print time and grams are measured, never estimated, and the
+  "Tested on" table names the printer, filament and profile. Do not write a result nobody saw.</li>
+<li><strong>Original or properly licensed.</strong> Draw the models here. If one comes from elsewhere, its
+  licence must allow sharing and changing, and the lesson names the source. Nothing with a
+  non-commercial licence.</li>
+</ul>
+<h2 id="writing-for-learners">Writing for learners</h2>
+<ul>
+<li>Short sentences and common words. Define a new word where it first appears.</li>
+<li>Speak to the learner as "you". Notes for the adult go in their own section at the end.</li>
+<li><strong>Do not say who does each step</strong> (owner, 2026-12-16). The learner and the adult do a lesson
+  together and the learner will usually press the buttons; teaching them to find things on
+  the screen is the point. Write "find Home on the screen", never "the grown-up picks Home".
+  Give bounds instead of roles: what must be true before a hand goes in, what is only done
+  with a grown-up present, when to stop and fetch one. It is never a race.</li>
+<li>Say the safety point where it applies: the nozzle and bed are hot, moving parts pinch,
+  breaking a part means safety glasses.</li>
+<li>Numbers come with units. Maths is shown worked, with the learner's own numbers going in.</li>
+</ul>
+<h2 id="capturing-ideas">Capturing ideas</h2>
+<p>When the owner mentions an idea, write it into <a href="/learn/ideas/README.md/"><code>ideas/README.md</code></a> (or the plan, if it is a
+lesson) in the same session, dated. He is setting direction in passing and does not want it
+lost.</p></main></body></html>
